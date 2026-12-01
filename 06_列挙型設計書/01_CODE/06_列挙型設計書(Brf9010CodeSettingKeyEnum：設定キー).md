@@ -24,8 +24,8 @@ io\github\soracity\bruce\brf9000\brf9010-enum\code
 #### 列挙型定義
 | No | 列挙名 | 値 | 型 | ラベルキー | アイコン | 説明 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 | THEME | theme | 文字列 | lbl.code.theme | - | テーマ |
-| 02 | LANGUAGE | language | 文字列 | lbl.code.language | - | 言語 |
+| 01 | THEME | theme | 文字列 | lbl.code.theme | palette | テーマ |
+| 02 | LANGUAGE | language | 文字列 | lbl.code.language | language | 言語 |
 
 - ラベルキー：`lbl.code.` + 列挙名を小文字化し、`_`を`.`に置換する。
 
