@@ -44,6 +44,7 @@ io\github\soracity\bruce\brf9000\brf9010-enum\i18n
 | 20 | MENU_UNFORCED_ERROR | lbl.menu.unforced_error | 文字列 | アンフォーストエラー  |
 | 21 | MENU_VOLLEY | lbl.menu.volley | 文字列 | ボレー  |
 | 22 | MENU_WINNER | lbl.menu.winner | 文字列 | ウィナー  |
+| 23 | BUTTON_OK | lbl.button.ok | 文字列 | OKボタン |
 
 #### 留意事項
 - 型

@@ -23,6 +23,7 @@ io\github\soracity\bruce\brf9000\brf9010-enum\i18n
 | No | 列挙名 | 値 | 型 | 説明  |
 |---|---|---|---|---|
 | 01 | MSG_DATA_NOT_FOUND | msg.common.data.not.found | 文字列 | データがありません |
+| 02 | MSG_THEME_SAVE_FAILED | msg.common.theme.save.failed | 文字列 | テーマの保存に失敗しました。 |
 
 #### 留意事項
 - 型
