@@ -47,13 +47,11 @@ io\github\soracity\bruce\brf9000\brf9010-enum\i18n
 
 #### 新規ラベルキー候補（開発担当者の承認待ち）
 
-既存Common列挙型に該当するキーがないため、以下をBRU1002固有キーの候補とする。承認前は列挙型定義テーブルへ追加せず、ACG生成・初期データ登録の対象としない。
+編集・削除は共通ラベルキー `CatwUiI18nLabelKeyCommonEnum.BUTTON_EDIT`・`BUTTON_DELETE` を使用する。以下の5件はCommonに該当するキーがないため、BRU1002固有キーの候補とする。承認前は列挙型定義テーブルへ追加せず、ACG生成・初期データ登録の対象としない。
 
 | 物理名候補 | 列挙名候補 | 値候補 | 型 | 説明 |
 |---|---|---|---|---|
 | searchPlaceholder | LBL_SEARCH_PLACEHOLDER | lbl.brf1002.search.placeholder | 文字列 | 試合名・選手名・場所で検索 |
-| edit | LBL_EDIT | lbl.brf1002.edit | 文字列 | 編集 |
-| delete | LBL_DELETE | lbl.brf1002.delete | 文字列 | 削除 |
 | matchList | LBL_MATCH_LIST | lbl.brf1002.match.list | 文字列 | 試合一覧 |
 | emptyMatchList | LBL_EMPTY_MATCH_LIST | lbl.brf1002.empty.match.list | 文字列 | 表示する試合がありません |
 | createMatch | LBL_CREATE_MATCH | lbl.brf1002.create.match | 文字列 | 新規試合を登録 |
