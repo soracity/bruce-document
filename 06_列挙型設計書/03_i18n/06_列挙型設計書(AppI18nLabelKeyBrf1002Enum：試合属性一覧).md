@@ -40,7 +40,6 @@ io\github\soracity\bruce\brf9000\brf9010-enum\i18n
 | 16 | LBL_SEARCH | lbl.brf1002.search | 文字列 | 検索 |
 | 17 | LBL_MATCH_PLACE | lbl.brf1002.match.place | 文字列 | 場所 |
 | 18 | LBL_SURFACE | lbl.brf1002.surface | 文字列 | サーフェス |
-
 | 19 | LBL_SEARCH_PLACEHOLDER | lbl.brf1002.search.placeholder | 文字列 | 試合名・選手名・場所で検索 |
 | 20 | LBL_MATCH_LIST | lbl.brf1002.match.list | 文字列 | 試合一覧 |
 | 21 | LBL_EMPTY_MATCH_LIST | lbl.brf1002.empty.match.list | 文字列 | 表示する試合がありません |
