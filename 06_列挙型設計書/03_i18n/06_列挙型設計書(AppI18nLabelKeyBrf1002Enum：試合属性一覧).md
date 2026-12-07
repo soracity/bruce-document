@@ -41,21 +41,19 @@ io\github\soracity\bruce\brf9000\brf9010-enum\i18n
 | 17 | LBL_MATCH_PLACE | lbl.brf1002.match.place | 文字列 | 場所 |
 | 18 | LBL_SURFACE | lbl.brf1002.surface | 文字列 | サーフェス |
 
+| 19 | LBL_SEARCH_PLACEHOLDER | lbl.brf1002.search.placeholder | 文字列 | 試合名・選手名・場所で検索 |
+| 20 | LBL_MATCH_LIST | lbl.brf1002.match.list | 文字列 | 試合一覧 |
+| 21 | LBL_EMPTY_MATCH_LIST | lbl.brf1002.empty.match.list | 文字列 | 表示する試合がありません |
+| 22 | LBL_CREATE_MATCH | lbl.brf1002.create.match | 文字列 | 新規試合を登録 |
+| 23 | LBL_SELECT_MATCH | lbl.brf1002.select.match | 文字列 | 試合を選択 |
+
   - 値説明
   - lbl.<"comn" | 機能ID>.<label key>
   - msg.<"comn" | 機能ID>.<label key>
 
-#### 新規ラベルキー候補（開発担当者の承認待ち）
+#### 共通ラベルキーの参照
 
-編集・削除は共通ラベルキー `CatwUiI18nLabelKeyCommonEnum.BUTTON_EDIT`・`BUTTON_DELETE` を使用する。以下の5件はCommonに該当するキーがないため、BRU1002固有キーの候補とする。承認前は列挙型定義テーブルへ追加せず、ACG生成・初期データ登録の対象としない。
-
-| 物理名候補 | 列挙名候補 | 値候補 | 型 | 説明 |
-|---|---|---|---|---|
-| searchPlaceholder | LBL_SEARCH_PLACEHOLDER | lbl.brf1002.search.placeholder | 文字列 | 試合名・選手名・場所で検索 |
-| matchList | LBL_MATCH_LIST | lbl.brf1002.match.list | 文字列 | 試合一覧 |
-| emptyMatchList | LBL_EMPTY_MATCH_LIST | lbl.brf1002.empty.match.list | 文字列 | 表示する試合がありません |
-| createMatch | LBL_CREATE_MATCH | lbl.brf1002.create.match | 文字列 | 新規試合を登録 |
-| selectMatch | LBL_SELECT_MATCH | lbl.brf1002.select.match | 文字列 | 試合を選択 |
+編集・削除は `CatwUiI18nLabelKeyCommonEnum.BUTTON_EDIT`・`BUTTON_DELETE` を使用する。BRU1002固有キーとして重複定義しない。
 
 #### 留意事項
 - 型
