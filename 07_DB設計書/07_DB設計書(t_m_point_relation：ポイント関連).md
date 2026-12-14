@@ -27,55 +27,47 @@
 - 表示順は既存項目を維持する。無効フラグはdisabled_flgの1項目に統合し、利用者による選択肢の無効化に使用する。廃止時の論理削除はdelete_date_timeで管理する。
 - 初期データの階層構成は [BRU1102画面設計書](../09_画面設計書/04_画面設計書(BRU1102：ポイント入力).md) のポイント取得要因の関連を参照する。
 
-#### 初期データ案（開発担当者確認前）
+#### 初期データ（承認済み30レコード）
 
-| point_relation_id | parent_point_relation_id | ラベル識別名（正式キー未確定） | 表示名（参考） | default_display_order | user_display_order |
-| --- | --- | --- | --- | --- | --- |
-| R0101 | NULL | SERVICE_ACE | サービスエース | 1 | 1 |
-| R0102 | NULL | RETURN_ERROR | リターンエラー | 2 | 2 |
-| R0103 | NULL | DOUBLE_FAULT | ダブルフォルト | 3 | 3 |
-| R0104 | NULL | RETURN_ACE | リターンエース | 4 | 4 |
-| R0105 | NULL | UNFORCED_ERROR | アンフォーストエラー | 5 | 5 |
-| R0106 | NULL | FORCED_ERROR | フォーストエラー | 6 | 6 |
-| R0107 | NULL | WINNER | ウィナー | 7 | 7 |
-| R0101-0201 | R0101 | SERVICE | サーブ | 1 | 1 |
-| R0102-0201 | R0102 | SERVICE | サーブ | 1 | 1 |
-| R0103-0202 | R0103 | RETURN | リターン | 1 | 1 |
-| R0104-0202 | R0104 | RETURN | リターン | 1 | 1 |
-| R0105-0203 | R0105 | GROUND_STROKE | ストローク | 1 | 1 |
-| R0105-0204 | R0105 | VOLLEY | ボレー | 2 | 2 |
-| R0106-0203 | R0106 | GROUND_STROKE | ストローク | 1 | 1 |
-| R0106-0204 | R0106 | VOLLEY | ボレー | 2 | 2 |
-| R0107-0203 | R0107 | GROUND_STROKE | ストローク | 1 | 1 |
-| R0107-0204 | R0107 | VOLLEY | ボレー | 2 | 2 |
-| R0105-0203-0301 | R0105-0203 | NET | ネット | 1 | 1 |
-| R0105-0203-0302 | R0105-0203 | OUT | アウト | 2 | 2 |
-| R0105-0204-0301 | R0105-0204 | NET | ネット | 1 | 1 |
-| R0105-0204-0302 | R0105-0204 | OUT | アウト | 2 | 2 |
-| R0106-0203-0301 | R0106-0203 | NET | ネット | 1 | 1 |
-| R0106-0203-0302 | R0106-0203 | OUT | アウト | 2 | 2 |
-| R0106-0204-0301 | R0106-0204 | NET | ネット | 1 | 1 |
-| R0106-0204-0302 | R0106-0204 | OUT | アウト | 2 | 2 |
-| R0107-0203-0303 | R0107-0203 | PASSING | パッシング | 1 | 1 |
-| R0107-0203-0304 | R0107-0203 | LOB | ロブ | 2 | 2 |
-| R0107-0203-0305 | R0107-0203 | DROP | ドロップ | 3 | 3 |
-| R0107-0203-0306 | R0107-0203 | SMASH | スマッシュ | 4 | 4 |
-| R0107-0203-0307 | R0107-0203 | ETC | その他 | 5 | 5 |
+| point_relation_id | parent_point_relation_id | label_key | default_display_order | user_display_order | disabled_flg | create_date_time | update_date_time | delete_date_time |
+|---|---|---|---|---|---|---|---|---|
+| 0101 | NULL | lbl.brf1102.point.service.ace | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0102 | NULL | lbl.brf1102.return.error | 2 | 2 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0103 | NULL | lbl.brf1102.double.fault | 3 | 3 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0104 | NULL | lbl.brf1102.return.ace | 4 | 4 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0105 | NULL | lbl.brf1102.unforced.error | 5 | 5 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0106 | NULL | lbl.brf1102.forced.error | 6 | 6 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0107 | NULL | lbl.brf1102.winner | 7 | 7 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0201 | 0101 | lbl.brf1102.service | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0202 | 0102 | lbl.brf1102.service | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0203 | 0103 | lbl.brf1102.return | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0204 | 0104 | lbl.brf1102.return | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0205 | 0105 | lbl.brf1102.ground.stroke | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0206 | 0105 | lbl.brf1102.volley | 2 | 2 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0207 | 0106 | lbl.brf1102.ground.stroke | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0208 | 0106 | lbl.brf1102.volley | 2 | 2 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0209 | 0107 | lbl.brf1102.ground.stroke | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0210 | 0107 | lbl.brf1102.volley | 2 | 2 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0301 | 0205 | lbl.brf1102.net | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0302 | 0205 | lbl.brf1102.out | 2 | 2 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0303 | 0206 | lbl.brf1102.net | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0304 | 0206 | lbl.brf1102.out | 2 | 2 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0305 | 0207 | lbl.brf1102.net | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0306 | 0207 | lbl.brf1102.out | 2 | 2 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0307 | 0208 | lbl.brf1102.net | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0308 | 0208 | lbl.brf1102.out | 2 | 2 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0309 | 0209 | lbl.brf1102.passing | 1 | 1 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0310 | 0209 | lbl.brf1102.lob | 2 | 2 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0311 | 0209 | lbl.brf1102.drop | 3 | 3 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0312 | 0209 | lbl.brf1102.smash | 4 | 4 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
+| 0313 | 0209 | lbl.brf1102.etc | 5 | 5 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
 
-| 共通項目 | 初期値案 |
-| --- | --- |
-| disabled_flg | NULL（有効） |
-| create_date_time | CURRENT_TIMESTAMP |
-| update_date_time | CURRENT_TIMESTAMP |
-| delete_date_time | NULL |
-
-- 関連IDは親からの業務コードの経路を連結した候補。業務コード自体の保存・集計方式の確定を意味しない。初期登録後は表示順変更によって関連IDを変更しない方針。
-- 表のラベル識別名はBRU1102の関連表に対応する仮の識別名であり、label_keyの実際のDB値ではない。旧DDLのmenu.*キーはBruceの現行ラベルキー・ラベルテキスト初期データに確認できないため、正式なラベルEnum・多言語初期データとの照合後に置換する。
-- 7 RESULT、10 SHOT、13 DETAILの計30レコード、末端18経路。親子関係・重複・経路を画面設計書と照合済み。初期値は現行DDLの登録方式を踏襲した候補であり、DB投入は未実施。
+- 関連IDは階層ごとに一意の4桁文字列とし、表示順変更で変更しない。表示順は親単位。
+- 7 RESULT、10 SHOT、13 DETAILの30レコード、末端18経路。ラベルキーは承認済み格納表の値を維持する。Enumの名称と翻訳案は別途確認する。DB投入は未実施。
 
 #### 未確定事項
 - 業務コードと関連レコードの対応方法・業務コードのDB保持要否。
 - 物理外部キー、追加NOTNULL、インデックス等の制約。表のNOTNULL・PKは既存DDLの制約を引き継いだものとし、空欄は新たな制約の確定を意味しない。
-- 上記初期データ案の関連ID・表示順・無効フラグ値の承認、正式ラベルキー、および既存SQLiteデータへの反映手順。
+- 既存SQLiteデータへの反映手順、ラベルEnum・多言語初期データの確認。
 
 - DDLはVer.1を維持する方針。現行実装は旧名称のままであり、DDL変更・DB移行は未実施。
