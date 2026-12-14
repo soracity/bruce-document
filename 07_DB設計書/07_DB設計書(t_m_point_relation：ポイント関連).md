@@ -10,11 +10,10 @@
 | 3 | ラベルキー | label_key | TEXT |  |  |  |  |  |  |  |  |  |
 | 4 | デフォルト表示順 | default_display_order | INTEGER |  |  |  |  |  |  |  |  |  |
 | 5 | ユーザー表示順 | user_display_order | INTEGER |  |  |  |  |  |  |  |  |  |
-| 6 | システム無効フラグ | system_disabled_flg | TEXT |  |  |  |  |  |  |  |  |  |
-| 7 | ユーザー無効フラグ | user_disabled_flg | TEXT |  |  |  |  |  |  |  |  |  |
-| 8 | 作成日 | create_date_time | TEXT |  |  |  |  |  |  |  |  |  |
-| 9 | 更新日 | update_date_time | TEXT |  |  |  |  |  |  |  |  |  |
-| 10 | 削除日 | delete_date_time | TEXT |  |  |  |  |  |  |  |  |  |
+| 6 | 無効フラグ | disabled_flg | TEXT |  |  |  |  |  |  |  |  |  |
+| 7 | 作成日 | create_date_time | TEXT |  |  |  |  |  |  |  |  |  |
+| 8 | 更新日 | update_date_time | TEXT |  |  |  |  |  |  |  |  |  |
+| 9 | 削除日 | delete_date_time | TEXT |  |  |  |  |  |  |  |  |  |
 
 #### テーブル関連
 | 参照元 | 参照先 | 内容 |
@@ -25,7 +24,7 @@
 
 - ポイント定義テーブル t_m_point は新設しない。
 - 同じラベルキーを異なる親の配下で再利用できる。
-- 表示順・システム／ユーザー無効化の既存項目を維持する。
+- 表示順は既存項目を維持する。無効フラグはdisabled_flgの1項目に統合し、利用者による選択肢の無効化に使用する。廃止時の論理削除はdelete_date_timeで管理する。
 - 初期データの階層構成は [BRU1102画面設計書](../09_画面設計書/04_画面設計書(BRU1102：ポイント入力).md) のポイント取得要因の関連を参照する。
 
 #### 未確定事項
