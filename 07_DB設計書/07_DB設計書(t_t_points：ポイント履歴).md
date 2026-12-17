@@ -1,7 +1,7 @@
 # DB設計書
 - 論理名：ポイント履歴
 - 物理名：t_t_points
-- 設計状態：初稿（物理名・主キー・インデックス・採番方式等は承認前の設計案。RESULT／SHOT／DETAILのCodeEnum管理は確定）
+- 設計状態：初稿（物理名・主キー・インデックス・採番方式等は承認前の設計案。RESULT／SHOT／DETAILおよび3項目の真偽値フラグのCodeEnum管理は確定）
 - 業務仕様、記録対象、保存・再構築方針は[ポイント設計](../11_基本設計/01_ポイント設計.md)を正本とする。
 
 #### DB項目定義
@@ -11,15 +11,15 @@
 | 2 | ポイントID | point_id | TEXT |  |  | ○ | 2 |  |  |  |  |  |
 | 3 | ポイント連番 | point_order | TEXT | 12 |  |  |  | 2 |  |  |  |  |
 | 4 | ポイント取得者 | point_winner | TEXT |  | [Brf9010CodeLogicalTeamNameEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppCodeLogicalTeamNameEnum：論理チーム名).md) |  |  |  |  |  |  |  |
-| 5 | フォルトフラグ | first_serve_fault | TEXT |  |  |  |  |  |  |  |  |  |
+| 5 | フォルトフラグ | first_serve_fault | TEXT |  | [CatwCommonCodeBooleanEnum](https://github.com/soracity/catw-document/blob/main/catw-common/03_列挙型設計書/01_code/06_列挙型設計書(真偽値).md) |  |  |  |  |  |  |  |
 | 6 | RESULT | result_code | TEXT |  | [Brf9010CodePointResultEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodePointResultEnum：ポイント取得要因).md) |  |  |  |  |  |  |  |
 | 7 | RESULT対象選手 | result_player_id | TEXT |  | [Brf9010CodePlayerEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppCodePlayerEnum：プレイヤー).md) |  |  |  |  |  |  |  |
 | 8 | SHOT | shot_code | TEXT |  | [Brf9010CodePointShotEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodePointShotEnum：ショット).md) |  |  |  |  |  |  |  |
 | 9 | DETAIL | detail_code | TEXT |  | [Brf9010CodePointDetailEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodePointDetailEnum：ショット詳細).md) |  |  |  |  |  |  |  |
 | 10 | X座標 | location_x | TEXT |  |  |  |  |  |  |  |  |  |
 | 11 | Y座標 | location_y | TEXT |  |  |  |  |  |  |  |  |  |
-| 12 | A側ネットアプローチフラグ | net_approach_a | TEXT |  |  |  |  |  |  |  |  |  |
-| 13 | B側ネットアプローチフラグ | net_approach_b | TEXT |  |  |  |  |  |  |  |  |  |
+| 12 | A側ネットアプローチフラグ | net_approach_a | TEXT |  | [CatwCommonCodeBooleanEnum](https://github.com/soracity/catw-document/blob/main/catw-common/03_列挙型設計書/01_code/06_列挙型設計書(真偽値).md) |  |  |  |  |  |  |  |
+| 13 | B側ネットアプローチフラグ | net_approach_b | TEXT |  | [CatwCommonCodeBooleanEnum](https://github.com/soracity/catw-document/blob/main/catw-common/03_列挙型設計書/01_code/06_列挙型設計書(真偽値).md) |  |  |  |  |  |  |  |
 | 14 | 動画再生位置 | video_position | TEXT |  |  |  |  |  |  |  |  |  |
 | 15 | 作成日時 | create_date_time | TEXT |  |  |  |  |  |  |  |  |  |
 | 16 | 更新日時 | update_date_time | TEXT |  |  |  |  |  |  |  |  |  |
@@ -62,15 +62,26 @@
 | --- | --- |
 | point_winner | 論理チーム名のコード値。既存のBrf9010CodeLogicalTeamNameEnumを再利用する案とする。 |
 | result_player_id | RESULT対象の個人選手のコード値。既存のBrf9010CodePlayerEnumを再利用する案とする。ポイント取得側の判定方法はポイント設計に従う。 |
-| first_serve_fault | `"0"`：フォルトなし、`"1"`：フォルトあり（物理表現案）。 |
+| first_serve_fault | ファーストサービスのフォルト有無。下記の真偽値フラグ共通の保存形式に従う。 |
 | result_code・shot_code・detail_code | 各CodeEnumの業務コードを保持する（確定）。ポイント関連マスタのpoint_codeから取得し、関連レコードID・ラベルキーは保存値に使用しない。マスタの対応は[ポイント関連DB設計書](07_DB設計書(t_m_point_relation：ポイント関連).md)を参照する。 |
 | location_x・location_y | コート基準の正規化座標を数値文字列で保持する案。座標の表現・精度は詳細設計で確定する。 |
-| net_approach_a・net_approach_b | `"0"`：なし、`"1"`：あり、NULL：未記録（確定）。 |
+| net_approach_a・net_approach_b | 各側のネットアプローチ有無。下記の真偽値フラグ共通の保存形式に従う。 |
 | video_position | 1試合1動画の動画位置をミリ秒単位の数値文字列で保持する。未紐付けはNULL、開始位置は`"0"`（確定）。 |
+
+#### 真偽値フラグ共通の保存形式（確定）
+
+- `first_serve_fault`、`net_approach_a`、`net_approach_b` は、`@catw/common` の既存の `CatwCommonCodeBooleanEnum` を再利用する。新規Enumは作成しない。
+- DBにはEnumインスタンスではなく列挙値（value）をTEXTとして保存する。未記録のNULLはEnumの列挙値ではない。
+
+| Enum | DB保存値 | 意味 |
+| --- | --- | --- |
+| FALSE | `"0"` | なし（当該事象が発生していない） |
+| TRUE | `"1"` | あり（当該事象が発生した） |
+| ― | NULL | 未記録 |
 
 #### 未確定事項
 
 - テーブル名、物理項目名、主キー・インデックス・参照制約、ポイントIDの保存形式・採番方式の正式採用、ポイント連番の初期間隔。
-- RESULT／SHOT／DETAILコードの組み合わせの検証条件、フォルトフラグの物理表現、座標の保存精度、業務上の入力・保存時の検証条件。
+- RESULT／SHOT／DETAILコードの組み合わせの検証条件、座標の保存精度、業務上の入力・保存時の検証条件。
 - 取消・訂正時の論理削除／物理削除、日時の設定規則、順序値の間隔枯渇への対応、将来の共有・複数端末環境でのIDの管理。
 - DDL、DB移行、ACGによる生成、DAO等の実装は未実施。承認後に後続工程で対応する。
