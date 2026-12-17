@@ -1,5 +1,8 @@
 ## 列挙型設計書
 
+- 移行対象（廃止予定）：旧ラベルEnumの新規利用・再生成は行わない。BRU1102の現行ソースからの参照が残っているため、CodeEnumのACG生成・参照移行が完了してから本設計書と旧生成コードを削除する。
+- 移行先の正本：[Brf9010CodePointResultEnum](../01_CODE/06_列挙型設計書(Brf9010CodePointResultEnum：ポイント取得要因).md)、[Brf9010CodePointShotEnum](../01_CODE/06_列挙型設計書(Brf9010CodePointShotEnum：ショット).md)、[Brf9010CodePointDetailEnum](../01_CODE/06_列挙型設計書(Brf9010CodePointDetailEnum：ショット詳細).md)。既存ラベルキー・翻訳データは維持する。
+
 #### 列挙型名称
 - 論理名：ラベルキー
 - 物理名：Brf9010I18nLabelKeyBrf1102Enum
@@ -42,5 +45,5 @@ io\github\soracity\bruce\brf9000\brf9010-enum\i18n
 | 18 | LBL_ETC | lbl.brf1102.etc | 文字列 | その他 |
 
 #### 留意事項
-- 承認済み格納表のラベルキー値を維持。列挙名・物理名は既存形式に合わせた確認用案。ACGによる生成は未実施。
+- 承認済み格納表のラベルキー値を維持する。旧ラベルEnumは生成済みで現行プロトタイプに参照箇所が存在する。上記の旧定義は参照移行完了までの移行元としてのみ保持する。
 - 文字列：string。列挙型定義テーブルの型は統一する。
