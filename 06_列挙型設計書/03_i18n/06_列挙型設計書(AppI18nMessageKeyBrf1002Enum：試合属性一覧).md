@@ -25,8 +25,6 @@ io\github\soracity\bruce\brf9000\brf9010-enum\i18n
 | No | 列挙名 | 値 | 型 | 説明  |
 |---|---|---|---|---|
 | 01 | MSG_SELECT_MODE | msg.brf1102.select.mode | 文字列 | ポイント入力モードを選択してください |
-| 02 | MSG_SELECT_MODE_LIVE | msg.brf1102.select.mode.live | 文字列 | ライブモード |
-| 03 | MSG_SELECT_MODE_ON_DEMAND | msg.brf1102.select.mode.on.demand | 文字列 | オンデマンドモード |
 
 #### 留意事項
 - 型
