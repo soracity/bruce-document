@@ -24,6 +24,14 @@
 | 17 | サーバー（第２ゲーム） | second_server_player_id | TEXT |  |  [AppPlayerCodeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppPlayerCodeEnum：プレイヤー).md)  |  |  |  |  |  |  |   |
 | 18 | レシーバー（第１ゲーム） | first_receiver_player_id | TEXT |  |  [AppPlayerCodeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppPlayerCodeEnum：プレイヤー).md)  |  |  |  |  |  |  |   |
 | 19 | レシーバー（第２ゲーム） | second_receiver_player_id | TEXT |  |  [AppPlayerCodeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppPlayerCodeEnum：プレイヤー).md)  |  |  |  |  |  |  |   |
-| 20 | 作成日 | create_date_time | TEXT |  |  |  |  |  |  |  |  |   |
-| 21 | 更新日 | update_date_time | TEXT |  |  |  |  |  |  |  |  |   |
-| 22 | 削除日 | delete_date_time | TEXT |  |  |  |  |  |  |  |  |   |
+| 20 | 動画種別 | video_type | TEXT |  | [Brf9010CodeVideoTypeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodeVideoTypeEnum：動画種別).md) |  |  |  |  |  |  |  |
+| 21 | 動画パス | video_path | TEXT |  |  |  |  |  |  |  |  |  |
+| 22 | 作成日 | create_date_time | TEXT |  |  |  |  |  |  |  |  |   |
+| 23 | 更新日 | update_date_time | TEXT |  |  |  |  |  |  |  |  |   |
+| 24 | 削除日 | delete_date_time | TEXT |  |  |  |  |  |  |  |  |   |
+
+#### 動画情報
+
+- 動画未登録時は、`video_type`・`video_path`をともにNULLとする。登録時の組み合わせの入力制約は詳細設計で確定する。
+- `video_type`は動画種別のコード値を保持する。`video_path`はYouTube動画のURLまたは端末内動画の参照情報を保持する。端末内動画の具体的な参照方式は未確定とする。
+- 動画情報は[ポイント設計](../11_基本設計/01_ポイント設計.md)の記録・動画連携方針に従う。既存DBへの列追加方法は別途検討する。
