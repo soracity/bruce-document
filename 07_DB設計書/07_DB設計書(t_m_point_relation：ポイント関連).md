@@ -64,11 +64,12 @@
 | 0313 | 0209 | 0307 | 5 | 5 | NULL | CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | NULL |
 
 - 関連IDは階層ごとに一意の4桁文字列とし、表示順変更で変更しない。表示順は親単位。
-- 7 RESULT、10 SHOT、13 DETAILの30レコード、末端18経路を維持する。業務コードは7 RESULT、4 SHOT、7 DETAILの18種類であり、同じ意味の関連レコードには同じコードを設定する。既存のラベルキーマスタ・翻訳データは変更しない。point_codeの追加とlabel_keyの廃止に伴うDDL・既存データ移行は未実施。
+- 7 RESULT、10 SHOT、13 DETAILの30レコード、末端18経路を維持する。業務コードは7 RESULT、4 SHOT、7 DETAILの18種類であり、同じ意味の関連レコードには同じコードを設定する。既存のラベルキーマスタ・翻訳データは変更しない。Ver.1の新規作成DDLはpoint_codeに変更済み。既存SQLiteデータへの移行は未実施。
 
 #### 未確定事項
 - point_codeのCodeEnum・関連階層との整合性チェック、既存レコードの業務コードへの移行方法。移行時は既存の表示順・無効状態等を保持する。
 - 物理外部キー、追加NOTNULL、インデックス等の制約。表のNOTNULL・PKは既存DDLの制約を引き継いだものとし、空欄は新たな制約の確定を意味しない。
-- 既存SQLiteデータへの反映手順、CodeEnum生成・旧ラベルEnumの参照移行、多言語初期データの確認。
+- 既存SQLiteデータへの反映手順。
 
-- DDLはVer.1を維持する方針。現行DDLのt_m_point_relationはlabel_keyを保持しているが、今回の設計変更（point_code追加・label_key廃止）とマイグレーションは未実施。
+- DDLはVer.1を維持する。新規DB作成用のt_m_point_relationはpoint_codeを保持し、label_keyは廃止済み。既存のVer.1 DBはこのDDL変更だけでは更新されないため、既存レコードの表示順・無効状態等を保持する移行方法を別途確定する。
+- 3種類のCodeEnumはACG生成済みであり、既存ラベルキー18件および13言語の翻訳データを維持する。
