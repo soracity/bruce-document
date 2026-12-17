@@ -1,60 +1,63 @@
 # DB設計書
 - 論理名：ポイント履歴
 - 物理名：t_t_points
-- 設計状態：初稿（物理名・主キー・インデックス・採番方式等は承認前の設計案。RESULT／SHOT／DETAILおよび3項目の真偽値フラグのCodeEnum管理は確定）
+- 設計状態：初稿（テナント・試合コードによる関連キー、ポイントIDのUUID化、RESULT／SHOT／DETAILおよび3項目の真偽値フラグのCodeEnum管理は確定。残る物理制約・採番詳細は設計案。）
 - 業務仕様、記録対象、保存・再構築方針は[ポイント設計](../11_基本設計/01_ポイント設計.md)を正本とする。
 
 #### DB項目定義
 | # | 項目名（論理名） | 項目名（物理名） | 型 | サイズ | 値 | NOTNULL | PK | IDX1 | IDX2 | IDX3 | IDX4 | IDX5 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 試合ID | match_id | TEXT |  |  | ○ | 1 | 1 |  |  |  |  |
-| 2 | ポイントID | point_id | TEXT |  |  | ○ | 2 |  |  |  |  |  |
-| 3 | ポイント連番 | point_order | TEXT | 12 |  |  |  | 2 |  |  |  |  |
-| 4 | ポイント取得者 | point_winner | TEXT |  | [Brf9010CodeLogicalTeamNameEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppCodeLogicalTeamNameEnum：論理チーム名).md) |  |  |  |  |  |  |  |
-| 5 | フォルトフラグ | first_serve_fault | TEXT |  | [CatwCommonCodeBooleanEnum](https://github.com/soracity/catw-document/blob/main/catw-common/03_列挙型設計書/01_code/06_列挙型設計書(真偽値).md) |  |  |  |  |  |  |  |
-| 6 | RESULT | result_code | TEXT |  | [Brf9010CodePointResultEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodePointResultEnum：ポイント取得要因).md) |  |  |  |  |  |  |  |
-| 7 | RESULT対象選手 | result_player_id | TEXT |  | [Brf9010CodePlayerEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppCodePlayerEnum：プレイヤー).md) |  |  |  |  |  |  |  |
-| 8 | SHOT | shot_code | TEXT |  | [Brf9010CodePointShotEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodePointShotEnum：ショット).md) |  |  |  |  |  |  |  |
-| 9 | DETAIL | detail_code | TEXT |  | [Brf9010CodePointDetailEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodePointDetailEnum：ショット詳細).md) |  |  |  |  |  |  |  |
-| 10 | X座標 | location_x | TEXT |  |  |  |  |  |  |  |  |  |
-| 11 | Y座標 | location_y | TEXT |  |  |  |  |  |  |  |  |  |
-| 12 | A側ネットアプローチフラグ | net_approach_a | TEXT |  | [CatwCommonCodeBooleanEnum](https://github.com/soracity/catw-document/blob/main/catw-common/03_列挙型設計書/01_code/06_列挙型設計書(真偽値).md) |  |  |  |  |  |  |  |
-| 13 | B側ネットアプローチフラグ | net_approach_b | TEXT |  | [CatwCommonCodeBooleanEnum](https://github.com/soracity/catw-document/blob/main/catw-common/03_列挙型設計書/01_code/06_列挙型設計書(真偽値).md) |  |  |  |  |  |  |  |
-| 14 | 動画再生位置 | video_position | TEXT |  |  |  |  |  |  |  |  |  |
-| 15 | 作成日時 | create_date_time | TEXT |  |  |  |  |  |  |  |  |  |
-| 16 | 更新日時 | update_date_time | TEXT |  |  |  |  |  |  |  |  |  |
-| 17 | 削除日時 | delete_date_time | TEXT |  |  |  |  |  |  |  |  |  |
+| 1 | テナントID | tenant_id | TEXT |  |  | ○ | 1 | 1 |  |  |  |  |
+| 2 | 試合CODE | match_code | TEXT | 6 |  | ○ | 2 | 2 |  |  |  |  |
+| 3 | ポイントID | point_id | TEXT |  |  | ○ | 3 |  |  |  |  |  |
+| 4 | ポイント連番 | point_order | TEXT | 12 |  |  |  | 3 |  |  |  |  |
+| 5 | ポイント取得者 | point_winner | TEXT |  | [Brf9010CodeLogicalTeamNameEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppCodeLogicalTeamNameEnum：論理チーム名).md) |  |  |  |  |  |  |  |
+| 6 | フォルトフラグ | first_serve_fault | TEXT |  | [CatwCommonCodeBooleanEnum](https://github.com/soracity/catw-document/blob/main/catw-common/03_列挙型設計書/01_code/06_列挙型設計書(真偽値).md) |  |  |  |  |  |  |  |
+| 7 | RESULT | result_code | TEXT |  | [Brf9010CodePointResultEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodePointResultEnum：ポイント取得要因).md) |  |  |  |  |  |  |  |
+| 8 | RESULT対象選手 | result_player_id | TEXT |  | [Brf9010CodePlayerEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppCodePlayerEnum：プレイヤー).md) |  |  |  |  |  |  |  |
+| 9 | SHOT | shot_code | TEXT |  | [Brf9010CodePointShotEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodePointShotEnum：ショット).md) |  |  |  |  |  |  |  |
+| 10 | DETAIL | detail_code | TEXT |  | [Brf9010CodePointDetailEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodePointDetailEnum：ショット詳細).md) |  |  |  |  |  |  |  |
+| 11 | X座標 | location_x | TEXT |  |  |  |  |  |  |  |  |  |
+| 12 | Y座標 | location_y | TEXT |  |  |  |  |  |  |  |  |  |
+| 13 | A側ネットアプローチフラグ | net_approach_a | TEXT |  | [CatwCommonCodeBooleanEnum](https://github.com/soracity/catw-document/blob/main/catw-common/03_列挙型設計書/01_code/06_列挙型設計書(真偽値).md) |  |  |  |  |  |  |  |
+| 14 | B側ネットアプローチフラグ | net_approach_b | TEXT |  | [CatwCommonCodeBooleanEnum](https://github.com/soracity/catw-document/blob/main/catw-common/03_列挙型設計書/01_code/06_列挙型設計書(真偽値).md) |  |  |  |  |  |  |  |
+| 15 | 動画再生位置 | video_position | TEXT |  |  |  |  |  |  |  |  |  |
+| 16 | 作成日時 | create_date_time | TEXT |  |  |  |  |  |  |  |  |  |
+| 17 | 更新日時 | update_date_time | TEXT |  |  |  |  |  |  |  |  |  |
+| 18 | 削除日時 | delete_date_time | TEXT |  |  |  |  |  |  |  |  |  |
 
 - 全項目をTEXTとし、NOT NULL制約は主キー構成項目のみに設定する（確定方針）。
 - 空欄のNOTNULLはNULL許容を示す。ポイント確定に必要な業務上の情報は入力・保存時の検証で管理する。数値・真偽値等の業務上の型はDBの物理型とは区別する。
-- PKおよびIDX1は以下の設計案を表す。正式な採用は開発担当者の承認後とする。
+- PKはテナント・試合コードとポイントIDで構成する。IDX1は以下の設計案とし、正式な採用は開発担当者の承認後とする。
 
-#### 主キー・インデックス・参照関係（設計案）
+#### 主キー・インデックス・参照関係
 
 | 種類 | 対象項目 | 内容 |
 | --- | --- | --- |
-| 主キー | match_id, point_id | 試合IDと試合内で不変のポイントIDでポイントを一意に識別する。 |
-| IDX1（一意インデックス） | match_id, point_order | 同一試合内の設定済み順序値の重複を防止し、順序取得で利用する。 |
-| 試合属性への参照 | match_id → t_t_matches.match_id | 試合属性との論理的な関連。物理外部キーの設定・削除時の動作は別途確定する。 |
+| 主キー | tenant_id, match_code, point_id | テナント・試合コードと不変のポイントUUIDでポイントを識別する（確定）。 |
+| IDX1（一意インデックス案） | tenant_id, match_code, point_order | 同一試合内の設定済み順序値の重複を防止し、順序取得で利用する。 |
+| 試合属性への参照 | tenant_id, match_code → t_t_matchesの主キー | 試合属性との論理的な関連。テナント・採番方針は[テナント・採番設計](../11_基本設計/03_テナント・採番設計.md)に従う。物理外部キーの設定・削除時の動作は別途確定する。 |
 
 #### ポイントID・ポイント連番の保存形式
 
 | 項目 | 保存形式 | 採番例 | 状態 |
 | --- | --- | --- | --- |
-| point_id | 試合内の正の整数連番を表す文字列（先頭ゼロなし） | `"1"`, `"2"`, `"3"` | 設計案 |
+| point_id | UUID文字列 | `550e8400-e29b-41d4-a716-446655440000` | 確定 |
 | point_order | 12桁の数字文字列（左側をゼロで補完） | `"000000001000"`, `"000000002000"`, `"000000003000"` | 確定 |
 
-- ポイントIDは既存レコードの取消・順序変更等で変更せず、採番済みのIDを再利用しない。採番の排他制御・永続化方式は詳細設計で確定する。
+- ポイントIDは端末で発行し、既存レコードの取消・順序変更等で変更せず、発行済みのIDを再利用しない。UUIDの生成方式・永続化時の検証は詳細設計で確定する。
 - ポイント連番は通常1000ずつ間隔を空けて採番する案とする。途中挿入は、数値として前後の間の未使用値を選ぶ。確定済みの12桁固定長にすることで文字列順と数値順を一致させ、同一試合の記録順に `point_order` で並べて取得する。
 - DB項目定義のサイズ12はポイント連番の確定済みの文字列表現を示す。物理型はTEXTとし、形式の検証方法は詳細設計で確定する。
 - ポイント連番はDBではNULL許容とし、確定済みポイントに必要な順序値の検証は業務処理で行う。採番間隔が不足した場合・取消済みポイントの取扱い・上限超過時の処理は別途確定する。
 
 | 操作例 | point_id | point_order |
 | --- | --- | --- |
-| 1件目 | 1 | 000000001000 |
-| 2件目 | 2 | 000000002000 |
-| 途中挿入 | 4 | 000000002500 |
-| 3件目 | 3 | 000000003000 |
+| 1件目 | UUID-P1 | 000000001000 |
+| 2件目 | UUID-P2 | 000000002000 |
+| 途中挿入 | UUID-P4 | 000000002500 |
+| 3件目 | UUID-P3 | 000000003000 |
+
+- UUID-P1等は個別に発行されたUUIDの略記。実際の保存値はUUID文字列とする。
 
 #### 値・コードの管理（確定事項と設計案）
 
@@ -81,7 +84,7 @@
 
 #### 未確定事項
 
-- テーブル名、物理項目名、主キー・インデックス・参照制約、ポイントIDの保存形式・採番方式の正式採用、ポイント連番の初期間隔。
+- 残るテーブル名・物理項目名の確定、インデックス・物理参照制約、UUID生成・永続化検証の詳細、ポイント連番の初期間隔。
 - RESULT／SHOT／DETAILコードの組み合わせの検証条件、座標の保存精度、業務上の入力・保存時の検証条件。
-- 取消・訂正時の論理削除／物理削除、日時の設定規則、順序値の間隔枯渇への対応、将来の共有・複数端末環境でのIDの管理。
+- 取消・訂正時の論理削除／物理削除、日時の設定規則、順序値の間隔枯渇への対応、将来の共有・複数端末環境での同一試合の同時編集・同期競合管理。
 - DDL、DB移行、ACGによる生成、DAO等の実装は未実施。承認後に後続工程で対応する。
