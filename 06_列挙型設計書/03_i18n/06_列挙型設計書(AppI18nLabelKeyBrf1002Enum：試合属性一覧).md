@@ -22,29 +22,28 @@ io\github\soracity\bruce\brf9000\brf9010-enum\i18n
 #### 列挙型定義
 | No | 列挙名 | 値 | 型 | 説明 |
 |---|---|---|---|---|
-| 01 | LBL_MATCH_ID | lbl.brf1002.match.id | 文字列 | 試合ID |
-| 02 | LBL_MATCH_CODE | lbl.brf1002.match.code | 文字列 | 試合CODE |
-| 03 | LBL_MATCH_DATETIME | lbl.brf1002.match.date.time | 文字列 | 試合日時 |
-| 04 | LBL_MATCH_NAME | lbl.brf1002.match.name | 文字列 | 試合名 |
-| 05 | LBL_MATCH_TYPE | lbl.brf1002.match.type | 文字列 | 試合タイプ |
-| 06 | LBL_SINGLES_PLAYER1 | lbl.brf1002.singles.player.1 | 文字列 | 選手名１ |
-| 07 | LBL_SINGLES_PLAYER2 | lbl.brf1002.singles.player.2 | 文字列 | 選手名２ |
-| 08 | LBL_DOUBLES_PLAYERA1 | lbl.brf1002.doubles.player.a1 | 文字列 | 選手名１ |
-| 09 | LBL_DOUBLES_PLAYERA2 | lbl.brf1002.doubles.player.a2 | 文字列 | 選手名２ |
-| 10 | LBL_DOUBLES_PLAYERB1 | lbl.brf1002.doubles.player.b1 | 文字列 | 選手名３ |
-| 11 | LBL_DOUBLES_PLAYERB2 | lbl.brf1002.doubles.player.b2 | 文字列 | 選手名４ |
-| 12 | LBL_SET_TYPE | lbl.brf1002.set.type | 文字列 | セット設定 |
-| 13 | LBL_GAME_FINAL_TYPE | lbl.brf1002.gamefinal.type | 文字列 | ゲーム確定 |
-| 14 | LBL_MATCH_STATUS | lbl.brf1002.match.status | 文字列 | 状態 |
-| 15 | LBL_SEARCH_ITEM | lbl.brf1002.search.item | 文字列 | 検索項目 |
-| 16 | LBL_SEARCH | lbl.brf1002.search | 文字列 | 検索 |
-| 17 | LBL_MATCH_PLACE | lbl.brf1002.match.place | 文字列 | 場所 |
-| 18 | LBL_SURFACE | lbl.brf1002.surface | 文字列 | サーフェス |
-| 19 | LBL_SEARCH_PLACEHOLDER | lbl.brf1002.search.placeholder | 文字列 | 試合名・選手名・場所で検索 |
-| 20 | LBL_MATCH_LIST | lbl.brf1002.match.list | 文字列 | 試合一覧 |
-| 21 | LBL_EMPTY_MATCH_LIST | lbl.brf1002.empty.match.list | 文字列 | 表示する試合がありません |
-| 22 | LBL_CREATE_MATCH | lbl.brf1002.create.match | 文字列 | 新規試合を登録 |
-| 23 | LBL_SELECT_MATCH | lbl.brf1002.select.match | 文字列 | 試合を選択 |
+| 01 | LBL_MATCH_CODE | lbl.brf1002.match.code | 文字列 | 試合CODE |
+| 02 | LBL_MATCH_DATETIME | lbl.brf1002.match.date.time | 文字列 | 試合日時 |
+| 03 | LBL_MATCH_NAME | lbl.brf1002.match.name | 文字列 | 試合名 |
+| 04 | LBL_MATCH_TYPE | lbl.brf1002.match.type | 文字列 | 試合タイプ |
+| 05 | LBL_SINGLES_PLAYER1 | lbl.brf1002.singles.player.1 | 文字列 | 選手名１ |
+| 06 | LBL_SINGLES_PLAYER2 | lbl.brf1002.singles.player.2 | 文字列 | 選手名２ |
+| 07 | LBL_DOUBLES_PLAYERA1 | lbl.brf1002.doubles.player.a1 | 文字列 | 選手名１ |
+| 08 | LBL_DOUBLES_PLAYERA2 | lbl.brf1002.doubles.player.a2 | 文字列 | 選手名２ |
+| 09 | LBL_DOUBLES_PLAYERB1 | lbl.brf1002.doubles.player.b1 | 文字列 | 選手名３ |
+| 10 | LBL_DOUBLES_PLAYERB2 | lbl.brf1002.doubles.player.b2 | 文字列 | 選手名４ |
+| 11 | LBL_SET_TYPE | lbl.brf1002.set.type | 文字列 | セット設定 |
+| 12 | LBL_GAME_FINAL_TYPE | lbl.brf1002.gamefinal.type | 文字列 | ゲーム確定 |
+| 13 | LBL_MATCH_STATUS | lbl.brf1002.match.status | 文字列 | 状態 |
+| 14 | LBL_SEARCH_ITEM | lbl.brf1002.search.item | 文字列 | 検索項目 |
+| 15 | LBL_SEARCH | lbl.brf1002.search | 文字列 | 検索 |
+| 16 | LBL_MATCH_PLACE | lbl.brf1002.match.place | 文字列 | 場所 |
+| 17 | LBL_SURFACE | lbl.brf1002.surface | 文字列 | サーフェス |
+| 18 | LBL_SEARCH_PLACEHOLDER | lbl.brf1002.search.placeholder | 文字列 | 試合名・選手名・場所で検索 |
+| 19 | LBL_MATCH_LIST | lbl.brf1002.match.list | 文字列 | 試合一覧 |
+| 20 | LBL_EMPTY_MATCH_LIST | lbl.brf1002.empty.match.list | 文字列 | 表示する試合がありません |
+| 21 | LBL_CREATE_MATCH | lbl.brf1002.create.match | 文字列 | 新規試合を登録 |
+| 22 | LBL_SELECT_MATCH | lbl.brf1002.select.match | 文字列 | 試合を選択 |
 
   - 値説明
   - lbl.<"comn" | 機能ID>.<label key>
