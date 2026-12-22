@@ -63,7 +63,7 @@
 | point_winner | 論理チーム名のコード値。既存のBrf9010CodeLogicalTeamNameEnumを再利用する（確定）。 |
 | result_player_id | RESULT対象の個人選手のコード値。既存のBrf9010CodePlayerEnumを再利用する（確定）。ポイント取得側の判定方法はポイント設計に従う。 |
 | first_serve_fault | ファーストサービスのフォルト有無。下記の真偽値フラグ共通の保存形式に従う。 |
-| result_code・shot_code・detail_code | 各CodeEnumの業務コードを保持する（確定）。ポイント関連マスタ（t_m_point_relation）のpoint_codeから取得する。ポイント履歴（t_t_points）のpoint_codeは別の項目であり、試合内のポイント識別用連番を意味する。関連レコードID・ラベルキーは保存値に使用しない。マスタの対応は[ポイント関連DB設計書](07_DB設計書(t_m_point_relation：ポイント関連).md)を参照する。 |
+| result_code・shot_code・detail_code | 各CodeEnumの業務コードを保持する（確定）。ポイント関連マスタ（t_m_point_relation）のelement_codeから取得する。ポイント履歴（t_t_points）のpoint_codeは別の項目であり、試合内のポイント識別用連番を意味する。関連レコードID・ラベルキーは保存値に使用しない。マスタの対応は[ポイント関連DB設計書](07_DB設計書(t_m_point_relation：ポイント関連).md)を参照する。 |
 | location_x・location_y | コート基準の正規化座標を数値文字列で保持する。座標の詳細な表現・保存精度・入力制約は詳細設計で確定する。 |
 | net_approach_a・net_approach_b | 各側のネットアプローチ有無。下記の真偽値フラグ共通の保存形式に従う。 |
 | video_position | 1試合1動画の動画位置をミリ秒単位の数値文字列で保持する。未紐付けはNULL、開始位置は`"0"`（確定）。 |
