@@ -1,6 +1,4 @@
-# ラベルキーマスタ初期データ案（ポイント入力・旧BRU1102）
-
-- 現行のポイント入力・修正画面IDはBRU1101。既存キー・データの所属見直しは別途確定するまで本資料のキー値・label_typeを変更しない。
+# ラベルキーマスタ初期データ案（BRU1102）
 
 - 確認用。DB未投入。既存形式に合わせlabel_typeはbrf1102、icon・disabled_flg・delete_date_timeはNULL、作成・更新日はCURRENT_TIMESTAMPを候補とする。
 
