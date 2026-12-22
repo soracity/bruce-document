@@ -7,29 +7,37 @@
 | # | 項目名（論理名） | 項目名（物理名） | 型 | サイズ | 値 | NOTNULL | PK | IDX1 | IDX2 | IDX3 | IDX4 | IDX5  |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 試合CODE | match_code | TEXT | 6 |  | ○ | 1 |  |  |  |  |  |
-| 2 | 試合日時 | match_date_time | TEXT |  |  |  |  | 1 |  |  |  |   |
-| 3 | 試合名 | match_name | TEXT |  |  |  |  |  |  |  |  |   |
-| 4 | 試合タイプ | match_type | TEXT |  |  [AppGameTypeCodeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppGameTypeCodeEnum：ゲーム形式).md)  |  |  |  |  |  |  |   |
-| 5 | 選手名（シングル）１ | singles_player1 | TEXT |  |  |  |  |  |  |  |  |   |
-| 6 | 選手名（シングル）２ | singles_player2 | TEXT |  |  |  |  |  |  |  |  |   |
-| 7 | 選手名（ダブルス）１ | doubles_player_a1 | TEXT |  |  |  |  |  |  |  |  |   |
-| 8 | 選手名（ダブルス）２ | doubles_player_a2 | TEXT |  |  |  |  |  |  |  |  |   |
-| 9 | 選手名（ダブルス）３ | doubles_player_b1 | TEXT |  |  |  |  |  |  |  |  |   |
-| 10 | 選手名（ダブルス）４ | doubles_player_b2 | TEXT |  |  |  |  |  |  |  |  |   |
-| 11 | ゲーム設定 | match_setting | TEXT |  |  [AppMatchSettingCodeNnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppMatchSettingCodeNnum：試合設定).md)  |  |  |  |  |  |  |   |
-| 12 | セット設定 | set_type | TEXT |  |  [AppNumberOfSetsCodeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppNumberOfSetsCodeEnum：セット数).md)  |  |  |  |  |  |  |   |
-| 13 | ゲーム確定 | game_final_type | TEXT |  |  [AppGameFinalCodeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppGameFinalCodeEnum：ゲーム確定).md)  |  |  |  |  |  |  |   |
-| 14 | 状態 | match_status | TEXT |  |  [AppMatchStatusCodeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppMatchStatusCodeEnum：試合状態).md)  |  |  |  |  |  |  |   |
-| 15 | タイブレークモード | tie_break_mode | TEXT |  |  [AppTieBreakCodeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppTieBreakCodeEnum：タイブレーク).md)  |  |  |  |  |  |  |   |
-| 16 | サーバー（第１ゲーム） | first_server_player_id | TEXT |  |  [AppPlayerCodeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppPlayerCodeEnum：プレイヤー).md)  |  |  |  |  |  |  |   |
-| 17 | サーバー（第２ゲーム） | second_server_player_id | TEXT |  |  [AppPlayerCodeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppPlayerCodeEnum：プレイヤー).md)  |  |  |  |  |  |  |   |
-| 18 | レシーバー（第１ゲーム） | first_receiver_player_id | TEXT |  |  [AppPlayerCodeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppPlayerCodeEnum：プレイヤー).md)  |  |  |  |  |  |  |   |
-| 19 | レシーバー（第２ゲーム） | second_receiver_player_id | TEXT |  |  [AppPlayerCodeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(AppPlayerCodeEnum：プレイヤー).md)  |  |  |  |  |  |  |   |
-| 20 | 動画種別 | video_type | TEXT |  | [Brf9010CodeVideoTypeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodeVideoTypeEnum：動画種別).md) |  |  |  |  |  |  |  |
-| 21 | 動画パス | video_path | TEXT |  |  |  |  |  |  |  |  |  |
-| 22 | 作成日 | create_date_time | TEXT |  |  |  |  |  |  |  |  |   |
-| 23 | 更新日 | update_date_time | TEXT |  |  |  |  |  |  |  |  |   |
-| 24 | 削除日 | delete_date_time | TEXT |  |  |  |  |  |  |  |  |   |
+| 2 | 試合日時 | match_date_time | TEXT |  |  |  |  | 1 |  |  |  |  |
+| 3 | 試合名 | match_name | TEXT | 20 |  |  |  |  |  |  |  |  |
+| 4 | 試合タイプ | match_type | TEXT |  | `Brf9010CodeMatchTypeEnum` |  |  |  |  |  |  |  |
+| 5 | 場所 | match_place | TEXT | 30 |  |  |  |  |  |  |  |  |
+| 6 | サーフェス | surface | TEXT | 20 |  |  |  |  |  |  |  |  |
+| 7 | 選手名（シングル）１ | singles_player1 | TEXT | 20 |  |  |  |  |  |  |  |  |
+| 8 | 選手名（シングル）２ | singles_player2 | TEXT | 20 |  |  |  |  |  |  |  |  |
+| 9 | 選手名（ダブルス）１ | doubles_player_a1 | TEXT | 20 |  |  |  |  |  |  |  |  |
+| 10 | 選手名（ダブルス）２ | doubles_player_a2 | TEXT | 20 |  |  |  |  |  |  |  |  |
+| 11 | 選手名（ダブルス）３ | doubles_player_b1 | TEXT | 20 |  |  |  |  |  |  |  |  |
+| 12 | 選手名（ダブルス）４ | doubles_player_b2 | TEXT | 20 |  |  |  |  |  |  |  |  |
+| 13 | サーブ順（シングルス1） | serve_no_singles_player1 | TEXT |  |  |  |  |  |  |  |  |  |
+| 14 | サーブ順（シングルス2） | serve_no_singles_player2 | TEXT |  |  |  |  |  |  |  |  |  |
+| 15 | サーブ順（ダブルスA1） | serve_no_doubles_player_a1 | TEXT |  |  |  |  |  |  |  |  |  |
+| 16 | サーブ順（ダブルスA2） | serve_no_doubles_player_a2 | TEXT |  |  |  |  |  |  |  |  |  |
+| 17 | サーブ順（ダブルスB1） | serve_no_doubles_player_b1 | TEXT |  |  |  |  |  |  |  |  |  |
+| 18 | サーブ順（ダブルスB2） | serve_no_doubles_player_b2 | TEXT |  |  |  |  |  |  |  |  |  |
+| 19 | リターン順（ダブルスA1） | return_no_doubles_player_a1 | TEXT |  | `Brf9010CodeCourtSideEnum` |  |  |  |  |  |  |  |
+| 20 | リターン順（ダブルスA2） | return_no_doubles_player_a2 | TEXT |  | `Brf9010CodeCourtSideEnum` |  |  |  |  |  |  |  |
+| 21 | リターン順（ダブルスB1） | return_no_doubles_player_b1 | TEXT |  | `Brf9010CodeCourtSideEnum` |  |  |  |  |  |  |  |
+| 22 | リターン順（ダブルスB2） | return_no_doubles_player_b2 | TEXT |  | `Brf9010CodeCourtSideEnum` |  |  |  |  |  |  |  |
+| 23 | ゲーム設定 | match_setting | TEXT |  | `CatwCommonCodeBooleanEnum` |  |  |  |  |  |  |  |
+| 24 | セット設定 | set_type | TEXT |  | `Brf9010CodeNumberOfSetsEnum` |  |  |  |  |  |  |  |
+| 25 | ゲーム確定 | game_final_type | TEXT |  | `Brf9010CodeGameFinalEnum` |  |  |  |  |  |  |  |
+| 26 | 状態 | match_status | TEXT |  | `Brf9010CodeMatchStatusEnum` |  |  |  |  |  |  |  |
+| 27 | タイブレークモード | tie_break_mode | TEXT |  | `Brf9010CodeTieBreakEnum` |  |  |  |  |  |  |  |
+| 28 | 動画種別 | video_type | TEXT |  | [Brf9010CodeVideoTypeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodeVideoTypeEnum：動画種別).md) |  |  |  |  |  |  |  |
+| 29 | 動画パス | video_path | TEXT |  |  |  |  |  |  |  |  |  |
+| 30 | 作成日 | create_date_time | TEXT |  |  |  |  |  |  |  |  |  |
+| 31 | 更新日 | update_date_time | TEXT |  |  |  |  |  |  |  |  |  |
+| 32 | 削除日 | delete_date_time | TEXT |  |  |  |  |  |  |  |  |  |
 
 #### 識別・採番（確定）
 
@@ -42,7 +50,7 @@
 - 試合コードの採番先・通信要否・移行方針は[テナント・採番設計](../11_基本設計/03_テナント・採番設計.md)を参照する。
 - `match_id`は廃止し、試合コードはローカルDB内で一意とする。通常更新で試合コードを変更しない。テナントIDは現段階では保持せず、テナント導入・サーバー連携時の複合主キー化と移行は後続課題とする。物理外部キー、インデックス最適化は別途確定する。
 
-- 今回の実装対象は識別方式のみとする。現行DDL・DAOで保持する場所・サーフェス・サーブ順・リターン順の項目と、本書の項目定義との差異は別途設計を整合させる。識別方式の変更を理由に既存の属性を削除・置換しない。
+- 試合属性の項目定義はBRU1001画面設計書を正とし、動画情報は下記の確定仕様に従う。サーブ順・リターン順は選手別に保持する。サイズは画面入力仕様上の文字数であり、SQLiteのTEXT型に長さ制約を追加するものではない。
 
 #### 動画情報
 
