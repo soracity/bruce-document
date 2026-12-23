@@ -33,7 +33,7 @@
 | 25 | ゲーム確定 | game_final_type | TEXT |  | `Brf9010CodeGameFinalEnum` |  |  |  |  |  |  |  |
 | 26 | 状態 | match_status | TEXT |  | `Brf9010CodeMatchStatusEnum` |  |  |  |  |  |  |  |
 | 27 | タイブレークモード | tie_break_mode | TEXT |  | `Brf9010CodeTieBreakEnum` |  |  |  |  |  |  |  |
-| 28 | 動画種別 | video_type | TEXT |  | [Brf9010CodeVideoTypeEnum](../06_列挙型設計書/01_CODE/06_列挙型設計書(Brf9010CodeVideoTypeEnum：動画種別).md) |  |  |  |  |  |  |  |
+| 28 | 動画種別 | video_type | TEXT |  | [CatwCommonCodeVideoTypeEnum](https://github.com/soracity/catw-document/blob/main/catw-common/03_列挙型設計書/01_code/06_列挙型設計書(動画種別).md) |  |  |  |  |  |  |  |
 | 29 | 動画パス | video_path | TEXT |  |  |  |  |  |  |  |  |  |
 | 30 | 作成日 | create_date_time | TEXT |  |  |  |  |  |  |  |  |  |
 | 31 | 更新日 | update_date_time | TEXT |  |  |  |  |  |  |  |  |  |
