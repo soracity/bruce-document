@@ -67,6 +67,8 @@ io\github\soracity\bruce\brf9000\brf9010-enum\i18n
 | 43 | LBL_PLAYERS | lbl.brf1001.players | 文字列 | 選手 |
 | 44 | LBL_PLAYER_A | lbl.brf1001.player.a | 文字列 | 選手A |
 | 45 | LBL_PLAYER_B | lbl.brf1001.player.b | 文字列 | 選手B |
+| 46 | LBL_VIDEO_TYPE | lbl.brf1001.video.type | 文字列 | 動画種別 |
+| 47 | LBL_VIDEO_PATH | lbl.brf1001.video.path | 文字列 | 動画パス |
 
 **管理方針：** 本設計書を当該画面で使用するラベルキーの「列挙名・値・説明」の定義元とし、画面設計書のラベルキー列はその参照先を記載する。AIは画面設計書と本設計書を併せて作成・更新し、既存キーの再利用・重複排除・両者の整合性確認を行う。新規キーは開発担当者の承認後に確定した定義として扱う。ただし設計書で確定しても生成済みEnumや翻訳DBへの反映済みとは扱わない。翻訳文の登録およびEnumコードの生成は別工程とする。**
 
