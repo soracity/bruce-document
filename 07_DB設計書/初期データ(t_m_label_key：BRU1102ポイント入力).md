@@ -1,7 +1,7 @@
 # ラベルキーマスタ初期データ（BRU1102：ポイント管理）
 
 - 対象テーブル：`t_m_label_key`。テーブル構造は[catw-i18nのDB設計書](https://github.com/soracity/catw-document/blob/main/catw-i18n/07_DB%E8%A8%AD%E8%A8%88%E6%9B%B8/07_DB%E8%A8%AD%E8%A8%88%E6%9B%B8%28t_m_label_key%EF%BC%9A%E3%83%A9%E3%83%99%E3%83%AB%E3%82%AD%E3%83%BC%E3%83%9E%E3%82%B9%E3%82%BF%29.md)を正本とする。
-- 新規22件は[BRU1102ラベルキー列挙型設計書](../06_列挙型設計書/03_i18n/06_列挙型設計書(AppI18nLabelKeyBrf1102Enum：ポイント管理).md)の承認済み定義に基づく確認用初期データ。実装・DB投入は別工程とする。
+- 新規22件は[BRU1102ラベルキー列挙型設計書](../06_列挙型設計書/03_i18n/06_列挙型設計書(AppI18nLabelKeyBrf1102Enum：ポイント管理).md)の承認済み定義に基づく初期データ（2026-12-25 開発担当者確認済み）。実装・DB投入は別工程とする。
 - 既存のRESULT／SHOT／DETAIL選択肢18件は現行のBruce初期データ（`sqlite/sql/ddl/ver1/t_m_label_key.ts`）と一致することを確認済み。変更・再定義しない。実機DBへの投入状況は未確認。
 
 ## 1. 共通設定
@@ -42,7 +42,7 @@
 | lbl.brf1102.smash | brf1102 | スマッシュ | NULL | NULL |
 | lbl.brf1102.etc | brf1102 | その他 | NULL | NULL |
 
-## 3. 新規データ（22件・開発担当者確認待ち）
+## 3. 新規データ（22件・開発担当者確認済み）
 
 | label_key | label_type | description | icon | disabled_flg |
 |---|---|---|---|---|
@@ -80,4 +80,4 @@
 | 現行Bruce初期ラベルテキストとの新規キー重複 | 0件 |
 | 新規データのDB投入・migration・ACG生成 | 未実施 |
 
-- 開発担当者の確認後、次工程の`t_m_label_text`初期データ（22キー×13言語）を作成する。既存18キーの翻訳データは維持する。
+- [ラベルテキスト初期データ](初期データ(t_m_label_text：BRU1102ポイント入力).md)で22キー×13言語の翻訳を管理する。既存18キーの翻訳データは維持する。
